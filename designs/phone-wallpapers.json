@@ -1,0 +1,114 @@
+[
+    {
+        "id": "dusty-rose-monogram-01",
+        "slug": "dusty-rose-monogram",
+        "title": "Dusty Rose Monogram",
+        "vibeTag": "Muted Monogram",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #cfa3ab; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Playfair Display', serif; font-size: 228px; font-weight: 700; color: #deb6bd; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Alex Brush', cursive; font-size: 54px; color: #241b1e; transform: rotate(-4deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "midnight-indigo-script-02",
+        "slug": "midnight-indigo-script",
+        "title": "Midnight Indigo Script",
+        "vibeTag": "Dark Luxury",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #16182c; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Bodoni Moda', serif; font-size: 228px; font-weight: 700; color: #262947; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Allura', cursive; font-size: 54px; color: #e8c3cb; transform: rotate(-4deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "espresso-oat-monogram-03",
+        "slug": "espresso-oat-monogram",
+        "title": "Espresso & Oat Monogram",
+        "vibeTag": "Dark Luxury",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #332319; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Playfair Display', serif; font-size: 228px; font-weight: 700; color: #473225; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Mrs Saint Delafield', cursive; font-size: 58px; color: #e6d7c3; transform: rotate(-3deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "warm-oatmeal-editorial-04",
+        "slug": "warm-oatmeal-editorial",
+        "title": "Warm Oatmeal Editorial",
+        "vibeTag": "Muted Monogram",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #d8cab8; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Cormorant Garamond', serif; font-size: 235px; font-weight: 600; color: #c7b6a1; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Alex Brush', cursive; font-size: 54px; color: #2b231d; transform: rotate(-4deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "clay-taupe-vertical-line-05",
+        "slug": "clay-taupe-vertical-line",
+        "title": "Clay Taupe Vertical Line",
+        "vibeTag": "One-Line Art",
+        "html": "{{NAME}}",
+        "css": ".wp-card { background: #b5a292; position: relative; } .wp-card svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wp-card .name-wrap { position: absolute; left: 16px; top: 358px; transform: rotate(-90deg); transform-origin: left center; } .wp-card .wallpaper-name { font-family: 'Sacramento', cursive; font-size: 46px; color: #241f1c; letter-spacing: 0.02em; white-space: nowrap; }"
+    },
+    {
+        "id": "charcoal-slate-signature-06",
+        "slug": "charcoal-slate-signature",
+        "title": "Charcoal Slate Line Signature",
+        "vibeTag": "One-Line Art",
+        "html": "{{NAME}}",
+        "css": ".wp-card { background: #2c2e30; position: relative; } .wp-card svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wp-card .name-wrap { position: absolute; left: 16px; top: 358px; transform: rotate(-90deg); transform-origin: left center; } .wp-card .wallpaper-name { font-family: 'La Belle Aurore', cursive; font-size: 40px; color: #dfd2c3; letter-spacing: 0.02em; white-space: nowrap; }"
+    },
+    {
+        "id": "sage-olive-botanical-monogram-07",
+        "slug": "sage-olive-botanical-monogram",
+        "title": "Sage Olive Monogram",
+        "vibeTag": "Muted Monogram",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #949e92; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Bodoni Moda', serif; font-size: 226px; font-weight: 700; color: #a5b0a3; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Alex Brush', cursive; font-size: 54px; color: #1d241e; transform: rotate(-4deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "deep-forest-gold-crest-08",
+        "slug": "deep-forest-gold-crest",
+        "title": "Deep Forest Gold Crest",
+        "vibeTag": "Editorial Arch",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #212e29; display: flex; align-items: flex-end; justify-content: center; padding: 26px; } .wp-card .arch-frame { width: 100%; height: 325px; border: 1px solid rgba(218, 193, 146, 0.38); border-radius: 110px 110px 14px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; } .wp-card .wallpaper-initial { font-family: 'Cinzel', serif; font-size: 86px; font-weight: 600; color: rgba(218, 193, 146, 0.22); line-height: 1; margin-bottom: -18px; } .wp-card .wallpaper-name { font-family: 'Allura', cursive; font-size: 48px; color: #e2cca4; text-align: center; padding: 0 12px; }"
+    },
+    {
+        "id": "terracotta-sand-monogram-09",
+        "slug": "terracotta-sand-monogram",
+        "title": "Terracotta Sand Monogram",
+        "vibeTag": "Muted Monogram",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #c49a84; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Playfair Display', serif; font-size: 226px; font-weight: 700; color: #d4ad98; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Sacramento', cursive; font-size: 56px; color: #291b14; transform: rotate(-3deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "obsidian-plum-script-10",
+        "slug": "obsidian-plum-script",
+        "title": "Obsidian Plum Signature",
+        "vibeTag": "Dark Luxury",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #291d2b; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Cormorant Garamond', serif; font-size: 232px; font-weight: 600; color: #3b2a3e; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Alex Brush', cursive; font-size: 54px; color: #e3c8d6; transform: rotate(-4deg); text-align: center; padding: 0 14px; }"
+    },
+    {
+        "id": "smoked-lavender-line-11",
+        "slug": "smoked-lavender-line",
+        "title": "Smoked Lavender One-Line",
+        "vibeTag": "One-Line Art",
+        "html": "{{NAME}}",
+        "css": ".wp-card { background: #b3a3b8; position: relative; } .wp-card svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wp-card .name-wrap { position: absolute; left: 16px; top: 358px; transform: rotate(-90deg); transform-origin: left center; } .wp-card .wallpaper-name { font-family: 'Allura', cursive; font-size: 46px; color: #251e29; letter-spacing: 0.02em; white-space: nowrap; }"
+    },
+    {
+        "id": "warm-stone-editorial-arch-12",
+        "slug": "warm-stone-editorial-arch",
+        "title": "Warm Stone Editorial Arch",
+        "vibeTag": "Editorial Arch",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #cfc2b2; display: flex; align-items: flex-end; justify-content: center; padding: 26px; } .wp-card .arch-frame { width: 100%; height: 325px; border: 1px solid rgba(43, 35, 29, 0.28); border-radius: 110px 110px 14px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; } .wp-card .wallpaper-initial { font-family: 'Italiana', serif; font-size: 92px; color: rgba(43, 35, 29, 0.18); line-height: 1; margin-bottom: -20px; } .wp-card .wallpaper-name { font-family: 'Alex Brush', cursive; font-size: 50px; color: #2b231d; text-align: center; padding: 0 12px; }"
+    },
+    {
+        "id": "mocha-umber-serif-line-13",
+        "slug": "mocha-umber-serif-line",
+        "title": "Mocha Umber Fine Line",
+        "vibeTag": "One-Line Art",
+        "html": "{{NAME}}",
+        "css": ".wp-card { background: #4a3b32; position: relative; } .wp-card svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wp-card .name-wrap { position: absolute; left: 16px; top: 358px; transform: rotate(-90deg); transform-origin: left center; } .wp-card .wallpaper-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 52px; color: #e6d7c3; letter-spacing: 0.02em; white-space: nowrap; }"
+    },
+    {
+        "id": "antique-bronze-monogram-14",
+        "slug": "antique-bronze-monogram",
+        "title": "Antique Bronze Monogram",
+        "vibeTag": "Dark Luxury",
+        "html": "{{INITIAL}}{{NAME}}",
+        "css": ".wp-card { background: #26221e; display: flex; align-items: center; justify-content: center; padding-top: 145px; } .wp-card .wallpaper-initial { position: absolute; top: 222px; font-family: 'Bodoni Moda', serif; font-size: 228px; font-weight: 700; color: #36302a; line-height: 0.9; } .wp-card .wallpaper-name { position: relative; z-index: 2; font-family: 'Alex Brush', cursive; font-size: 54px; color: #d8be96; transform: rotate(-4deg); text-align: center; padding: 0 14px; }"
+    }
+]

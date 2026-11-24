@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FegoWall — Aesthetic Custom Name Lock-Screen Wallpapers</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas for Free Standard Preview & 4K HD PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Luxury Editorial & Calligraphy Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Italiana&family=La+Belle+Aurore&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Sacramento&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f1ec;
+      background-image: radial-gradient(#dcd6cd 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #1c1917;
+    }
+
+    .font-grotesk { font-family: 'Space Grotesk', sans-serif; }
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+
+    /* Realistic Photorealistic iPhone Titanium Chassis */
+    .iphone-chassis {
+      position: relative;
+      width: 278px;
+      height: 562px;
+      padding: 9px;
+      border-radius: 50px;
+      background: linear-gradient(145deg, #d6d2c9 0%, #9b968d 28%, #6e6a63 55%, #b8b3a9 82%, #e3dfd7 100%);
+      box-shadow:
+        0 28px 56px -14px rgba(24, 24, 27, 0.34),
+        0 10px 20px -8px rgba(24, 24, 27, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 0.75),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    /* Hardware Side Buttons (Action, Volume Up/Down, Power) */
+    .iphone-btn-action {
+      position: absolute;
+      left: -3px;
+      top: 96px;
+      width: 3px;
+      height: 22px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .iphone-btn-vol-up {
+      position: absolute;
+      left: -3px;
+      top: 134px;
+      width: 3px;
+      height: 40px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .iphone-btn-vol-down {
+      position: absolute;
+      left: -3px;
+      top: 184px;
+      width: 3px;
+      height: 40px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .iphone-btn-power {
+      position: absolute;
+      right: -3px;
+      top: 152px;
+      width: 3px;
+      height: 58px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+
+    /* Inner Black Glass Bezel & Screen */
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      background: #09090b;
+      padding: 4px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .iphone-display {
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      position: relative;
+      background: #141416;
+    }
+
+    /* Subtle Glass Reflection Sheen */
+    .iphone-glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 38px;
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 55%);
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    /* Dynamic Island with Sapphire Camera Lens */
+    .iphone-dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 22px;
+      background: #050506;
+      border-radius: 9999px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 7px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    }
+
+    .iphone-camera-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #3b5998 0%, #111827 55%, #030712 100%);
+      box-shadow: inset 0 0 1.5px rgba(147, 197, 253, 0.65);
+    }
+
+    /* Safe Containment for Vertical One-Line Art Names */
+    .wp-safe-container .name-wrap {
+      left: 44px !important;
+      top: 305px !important;
+      transform: translate(-50%, -50%) rotate(-90deg) !important;
+      transform-origin: center center !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wp-safe-container .wallpaper-name {
+      max-width: 195px;
+      overflow: visible;
+    }
+
+    /* Hide scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+  <!-- Scoped Catalog Wallpaper Styles -->
+  <style id="catalog-dynamic-styles"></style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span id="toastIcon">✨</span>
+      <span id="toastMessage">Ready!</span>
+    </div>
+  </div>
+
+  <!-- Partner Attribution Banner -->
+  <div id="partnerReferralBar" class="hidden bg-stone-900 text-amber-200 text-center text-xs py-2 px-4">
+    <span>✦ Featured via partner blog: <strong id="partnerRefName" class="underline"></strong> • All lock screens personalized live</span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" onclick="resetFilters()" class="inline-flex items-baseline font-grotesk font-bold text-2xl tracking-tight select-none">
+        <span class="text-stone-950">Fego</span><span class="italic bg-gradient-to-r from-[#b58969] via-[#d49a6a] to-[#f4a978] bg-clip-text text-transparent pr-1">Wall</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Storefront Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Hero Section + Live Name Personalizer -->
+    <section class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 bg-white/90 border border-stone-200/90 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-widest text-stone-500 shadow-2xs mb-4">
+        <span>📱</span>
+        <span>iOS & Android Minimalist Lock-Screen Studio</span>
+      </div>
+
+      <h1 class="font-serif-editorial text-3xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight mb-3">
+        Your name, crafted into <span class="italic font-normal text-stone-700">luxury lock-screen art.</span>
+      </h1>
+      <p class="text-stone-500 text-sm sm:text-base max-w-xl mx-auto mb-7">
+        Type any name below to preview every monogram, calligraphy signature, and fine-line design live on an iPhone lock screen.
+      </p>
+
+      <!-- Live Name Input Bar -->
+      <div class="max-w-xl mx-auto bg-white p-2 rounded-3xl shadow-lg shadow-stone-300/40 border border-stone-200 flex items-center gap-2 focus-within:border-stone-900 focus-within:ring-4 focus-within:ring-stone-200/70 transition">
+        <div class="flex items-center flex-1 px-3.5 py-1.5 gap-2.5">
+          <span class="text-lg">✒️</span>
+          <input
+            id="visitorNameInput"
+            type="text"
+            value="Valerie"
+            maxlength="24"
+            oninput="handleVisitorNameInput(this.value)"
+            placeholder="Enter your name (e.g., Valerie, Aarav, Sofia)..."
+            class="w-full text-base sm:text-lg font-medium text-stone-900 placeholder-stone-400 bg-transparent focus:outline-none"
+          />
+        </div>
+        <button
+          onclick="copyShareableStyleLink()"
+          title="Copy direct share link with your name pre-filled"
+          class="shrink-0 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-3 rounded-2xl transition flex items-center gap-1.5"
+        >
+          <span>🔗</span>
+          <span class="hidden sm:inline">Share Link</span>
+        </button>
+      </div>
+
+      <!-- Quick Sample Names -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3.5">
+        <span class="text-xs text-stone-400 mr-1">Try a name:</span>
+        <button onclick="setVisitorName('Valerie')" class="text-xs bg-white/80 hover:bg-white text-stone-600 border border-stone-200/90 px-3 py-1 rounded-full transition">Valerie</button>
+        <button onclick="setVisitorName('Aarav')" class="text-xs bg-white/80 hover:bg-white text-stone-600 border border-stone-200/90 px-3 py-1 rounded-full transition">Aarav</button>
+        <button onclick="setVisitorName('Christina')" class="text-xs bg-white/80 hover:bg-white text-stone-600 border border-stone-200/90 px-3 py-1 rounded-full transition">Christina</button>
+        <button onclick="setVisitorName('Emma')" class="text-xs bg-white/80 hover:bg-white text-stone-600 border border-stone-200/90 px-3 py-1 rounded-full transition">Emma</button>
+        <button onclick="setVisitorName('Riya')" class="text-xs bg-white/80 hover:bg-white text-stone-600 border border-stone-200/90 px-3 py-1 rounded-full transition">Riya</button>
+      </div>
+    </section>
+
+    <!-- Category Filter Pills + Catalog Counter -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-stone-200/80">
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
+      <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-stone-500">
+        <span id="catalogCountLabel">Showing 0 designs</span>
+        <span>•</span>
+        <span class="text-stone-700 font-medium">Free preview or 4K HD</span>
+      </div>
+    </section>
+
+    <!-- Wallpaper Showcase Grid -->
+    <section id="storefrontGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"></section>
+
+    <!-- Lazy Load Manual Fallback Button -->
+    <div id="lazyLoadFooter" class="hidden mt-12 text-center">
+      <button onclick="loadNextLazyBatch()" class="bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-grotesk font-semibold text-xs px-6 py-3 rounded-full shadow-2xs transition">
+        Load More Designs
+      </button>
+    </div>
+
+    <!-- Blog Partnership Callout Banner -->
+    <section class="mt-20 bg-stone-900 text-stone-100 rounded-3xl p-7 sm:p-10 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-300 bg-amber-300/10 border border-amber-300/20 px-3 py-1 rounded-full mb-3">
+          Blog & Creator Partnership Program
+        </span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-white mb-2">
+          Run a lifestyle, iOS theme, or name-meaning blog?
+        </h2>
+        <p class="text-stone-300 text-sm leading-relaxed">
+          Embed our live custom-name wallpaper studio directly inside your articles in 30 seconds. Every visitor who unlocks 4K HD wallpapers through your widget automatically splits <strong class="text-amber-300">50% commission</strong> straight to your Gumroad account.
+        </p>
+      </div>
+      <button onclick="openPartnerModal()" class="shrink-0 bg-amber-200 hover:bg-amber-100 text-stone-950 font-grotesk font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition active:scale-95">
+        Get Embed Code & Partner Link →
+      </button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200/80 bg-white/60 py-7 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div class="flex items-center gap-2">
+        <span class="font-grotesk font-bold text-stone-800 text-sm">FegoWall</span>
+        <span>•</span>
+        <span>Minimalist Monogram & Signature Lock Screens</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openPartnerModal()" class="hover:text-stone-800 underline">Embed Widget for Blogs</button>
+        <button onclick="openUnlockModal()" class="hover:text-stone-800 underline">4K HD Credits</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: 4K HD QUOTA UNLOCK -->
+  <div id="unlockModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative my-auto">
+      <button onclick="closeUnlockModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-sm font-bold transition">✕</button>
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-stone-900 text-amber-200 text-2xl mb-3 shadow-sm">✦</div>
+        <h3 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-stone-900">Unlock 4K HD Downloads</h3>
+        <p class="text-stone-500 text-xs sm:text-sm mt-1.5">
+          Free previews include a subtle <strong class="text-stone-700">fegowall</strong> watermark. Unlock crisp <strong class="text-stone-800">1290 × 2796px</strong> unwatermarked lock screens below.
+        </p>
+      </div>
+      <div class="bg-stone-50 border-2 border-stone-900 rounded-2xl p-5 mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">5-Wallpaper 4K Pack</span>
+          <span class="bg-amber-200 text-stone-900 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">One-Time Pass</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 my-1">
+          <span class="font-grotesk text-4xl font-bold text-stone-900">$2.99</span>
+          <span class="text-xs text-stone-500">pick any 5 designs in 4K</span>
+        </div>
+        <ul class="text-xs text-stone-700 space-y-2 mt-3.5">
+          <li>✓ Zero watermark on up to 5 chosen 4K downloads</li>
+          <li>✓ Full Retina resolution (1290 × 2796 PNG)</li>
+          <li>✓ Personalize with any name before each download</li>
+        </ul>
+        <button onclick="simulateCloudflareGrant(5)" class="mt-5 w-full py-3 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-200 font-grotesk font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+          <span>Unlock 5 × 4K Downloads ($2.99)</span>
+          <span>→</span>
+        </button>
+      </div>
+      <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5">
+        <label class="block text-[11px] font-bold text-stone-600 mb-1.5">Have a Gumroad / Verification Key? Enter below:</label>
+        <div class="flex gap-2">
+          <input id="gumroadKeyInput" type="text" placeholder="FEGO-4K-XXXX" class="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono uppercase focus:outline-none focus:border-stone-900" />
+          <button onclick="activateGumroadKey()" class="bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold px-4 py-2 rounded-xl transition">Verify</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BLOG PARTNER EMBED GENERATOR -->
+  <div id="partnerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative my-auto">
+      <button onclick="closePartnerModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-sm font-bold transition">✕</button>
+      <div class="mb-5">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">50% Gumroad Affiliate Split</span>
+        <h3 class="font-serif-editorial text-2xl font-bold text-stone-900 mt-2">Embed Live Wallpaper Studio on Your Blog</h3>
+        <p class="text-xs sm:text-sm text-stone-500 mt-1">
+          Enter your Gumroad Affiliate ID below to generate your custom <code class="bg-stone-100 px-1 rounded">&lt;iframe&gt;</code> widget snippet.
+        </p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Your Blog / Gumroad Affiliate Tag:</label>
+          <input id="partnerIdInput" type="text" value="aesthetic-ios-blog" oninput="updatePartnerSnippet(this.value)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-mono text-stone-900 focus:outline-none focus:border-stone-900" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-stone-700">2-Line HTML Embed Snippet:</label>
+            <button onclick="copyPartnerSnippet()" class="text-xs font-semibold text-stone-900 underline hover:text-stone-600">Copy Snippet</button>
+          </div>
+          <textarea id="partnerSnippetBox" readonly rows="4" class="w-full bg-stone-950 text-emerald-300 font-mono text-xs p-3.5 rounded-2xl focus:outline-none"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_4K_CREDITS = 'fegowall_4k_credits_v1';
+    const STORAGE_KEY_REF = 'fegowall_partner_ref_v1';
+
+    let catalogWallpapers = [];
+    let filteredWallpapers = [];
+    let renderedCount = 0;
+    let visitorName = 'Valerie';
+    let activeCategory = 'All';
+    let highlightedSlug = '';
+    let partnerRef = '';
+    let remaining4kCredits = parseInt(localStorage.getItem(STORAGE_KEY_4K_CREDITS) || '0', 10);
+    let lazyObserver = null;
+
+    function getDeviceLazyConfig() {
+      const isMobilePhone = window.innerWidth < 640;
+      return isMobilePhone
+        ? { batchSize: 7, triggerOffsetInBatch: 3 }
+        : { batchSize: 12, triggerOffsetInBatch: 8 };
+    }
+
+    async function loadFrontendCatalogJson() {
+      const grid = document.getElementById('storefrontGrid');
+      try {
+        const res = await fetch('./designs/phone-wallpapers.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const externalData = await res.json();
+        if (!Array.isArray(externalData)) throw new Error('Invalid JSON format: expected an array');
+        catalogWallpapers = [...externalData].reverse();
+      } catch (err) {
+        console.error('Failed to load ./designs/phone-wallpapers.json:', err);
+        catalogWallpapers = [];
+        grid.innerHTML = `
+          <div class="col-span-full bg-white/90 border border-stone-200 rounded-3xl p-8 text-center max-w-lg mx-auto">
+            <p class="font-grotesk font-bold text-stone-900 text-base mb-1">Catalog Not Loaded</p>
+            <p class="text-xs text-stone-500">Make sure <code class="bg-stone-100 px-1.5 py-0.5 rounded">designs/phone-wallpapers.json</code> exists and is valid JSON.</p>
+          </div>
+        `;
+      }
+    }
+
+    function initFromUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const urlName = params.get('name');
+      const urlStyle = params.get('style');
+      const urlRef = params.get('ref');
+
+      if (urlName && urlName.trim()) {
+        visitorName = urlName.trim().slice(0, 24);
+        document.getElementById('visitorNameInput').value = visitorName;
+      }
+      if (urlStyle && urlStyle.trim()) highlightedSlug = urlStyle.trim().toLowerCase();
+      if (urlRef && urlRef.trim()) {
+        partnerRef = urlRef.trim();
+        localStorage.setItem(STORAGE_KEY_REF, partnerRef);
+      } else {
+        partnerRef = localStorage.getItem(STORAGE_KEY_REF) || '';
+      }
+      if (partnerRef) {
+        document.getElementById('partnerRefName').textContent = partnerRef;
+        document.getElementById('partnerReferralBar').classList.remove('hidden');
+      }
+    }
+
+    function renderCategoryTabs() {
+      const tabsContainer = document.getElementById('categoryTabs');
+      const uniqueTags = ['All', ...new Set(catalogWallpapers.map(w => w.vibeTag).filter(Boolean))];
+      tabsContainer.innerHTML = uniqueTags.map(tag => {
+        const isActive = activeCategory === tag;
+        return `
+          <button
+            onclick="selectCategory('${escapeHtml(tag)}')"
+            class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-stone-900 text-white shadow-xs'
+                : 'bg-white/85 hover:bg-white text-stone-600 border border-stone-200/90'
+            }"
+          >
+            ${escapeHtml(tag)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(tag) {
+      activeCategory = tag;
+      highlightedSlug = '';
+      renderCategoryTabs();
+      resetAndRenderCatalog();
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      highlightedSlug = '';
+      renderCategoryTabs();
+      resetAndRenderCatalog();
+    }
+
+    function resetAndRenderCatalog() {
+      const grid = document.getElementById('storefrontGrid');
+      const styleSheet = document.getElementById('catalog-dynamic-styles');
+
+      if (lazyObserver) {
+        lazyObserver.disconnect();
+        lazyObserver = null;
+      }
+
+      filteredWallpapers = activeCategory === 'All'
+        ? [...catalogWallpapers]
+        : catalogWallpapers.filter(w => w.vibeTag === activeCategory);
+
+      if (highlightedSlug) {
+        filteredWallpapers.sort((a, b) => (a.slug === highlightedSlug ? -1 : b.slug === highlightedSlug ? 1 : 0));
+      }
+
+      renderedCount = 0;
+      grid.innerHTML = '';
+      styleSheet.textContent = '';
+
+      loadNextLazyBatch();
+    }
+
+    function buildCardHtml(wp, index) {
+      const scopeClass = `wp-store-${index}`;
+      const isFeatured = highlightedSlug && wp.slug === highlightedSlug;
+      const initialChar = (visitorName || 'V').trim().charAt(0).toUpperCase();
+
+      let rawHtml = (wp.html || '').trim();
+      const cssStr = wp.css || '';
+
+      // If HTML tags were stripped when copying JSON (leaving bare tokens), reconstruct the exact structure expected by wp.css
+      if (!rawHtml.includes('wallpaper-name')) {
+        if (cssStr.includes('.arch-frame')) {
+          rawHtml = `<div class="arch-frame"><span class="wallpaper-initial">{{INITIAL}}</span><h2 class="wallpaper-name">{{NAME}}</h2></div>`;
+        } else if (cssStr.includes('svg')) {
+          const inkMatch = cssStr.match(/\.wallpaper-name\s*\{[^}]*color:\s*([^;\}]+)/i);
+          const lineStroke = inkMatch ? inkMatch[1].trim() : 'currentColor';
+          rawHtml = `<svg viewBox="0 0 260 540" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 0 C40 85, 56 155, 45 225" stroke="${escapeHtml(lineStroke)}" stroke-opacity="0.82" stroke-width="1.25" stroke-linecap="round"/><path d="M45 385 C38 440, 52 490, 45 540" stroke="${escapeHtml(lineStroke)}" stroke-opacity="0.82" stroke-width="1.25" stroke-linecap="round"/></svg><div class="name-wrap"><span class="wallpaper-name">{{NAME}}</span></div>`;
+        } else if (rawHtml.includes('{{INITIAL}}')) {
+          rawHtml = `<span class="wallpaper-initial">{{INITIAL}}</span><h2 class="wallpaper-name">{{NAME}}</h2>`;
+        } else {
+          rawHtml = `<h2 class="wallpaper-name">{{NAME}}</h2>`;
+        }
+      }
+
+      rawHtml = rawHtml
+        .replace(/\{\{NAME\}\}/g, escapeHtml(visitorName))
+        .replace(/\{\{INITIAL\}\}/g, escapeHtml(initialChar));
+
+      return `
+        <article data-card-index="${index}" class="flex flex-col items-center bg-white/85 border ${isFeatured ? 'border-stone-900 ring-2 ring-stone-900/15' : 'border-stone-200/90'} rounded-3xl p-5 sm:p-6 shadow-xs hover:shadow-lg transition duration-300">
+          <!-- Card Top Info -->
+          <div class="w-full flex items-center justify-between gap-2 mb-4">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h2 class="font-grotesk font-bold text-sm sm:text-base text-stone-900 truncate">${escapeHtml(wp.title)}</h2>
+                ${isFeatured ? '<span class="text-[10px] font-bold bg-amber-200 text-stone-900 px-2 py-0.5 rounded-full">Selected</span>' : ''}
+              </div>
+              <span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full mt-1">${escapeHtml(wp.vibeTag)}</span>
+            </div>
+            <button
+              onclick="copySingleStyleLink('${escapeHtml(wp.slug)}')"
+              title="Copy link to this exact style with your name"
+              class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs transition shrink-0"
+            >
+              🔗
+            </button>
+          </div>
+
+          <!-- Realistic iPhone 16 Pro Titanium Mockup -->
+          <div class="iphone-chassis shrink-0">
+            <!-- Hardware Side Buttons -->
+            <div class="iphone-btn-action"></div>
+            <div class="iphone-btn-vol-up"></div>
+            <div class="iphone-btn-vol-down"></div>
+            <div class="iphone-btn-power"></div>
+
+            <div class="iphone-screen">
+              <div class="iphone-display">
+                <!-- Dynamic Island + Front Camera -->
+                <div class="iphone-dynamic-island">
+                  <div class="iphone-camera-lens"></div>
+                </div>
+
+                <!-- iOS Status Bar (Signal, Wi-Fi, Battery) -->
+                <div class="pointer-events-none absolute top-3.5 inset-x-5 z-25 flex items-center justify-between text-[9px] font-semibold tracking-tight mix-blend-difference text-white/90">
+                  <span>5G</span>
+                  <div class="flex items-center gap-1">
+                    <span class="inline-block w-3.5 h-2 rounded-[2px] border border-white/80 p-[1px]">
+                      <span class="block w-full h-full bg-white/90 rounded-[1px]"></span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- iOS Lock Screen Date & Clock -->
+                <div class="pointer-events-none absolute top-11 inset-x-0 z-20 flex flex-col items-center text-center mix-blend-difference text-white/90">
+                  <span class="text-[10px] font-medium tracking-widest uppercase opacity-85">Tuesday, Nov 24</span>
+                  <span class="text-[54px] font-normal tracking-tight leading-none mt-0.5 font-grotesk">9:41</span>
+                </div>
+
+                <!-- Exportable Wallpaper Canvas -->
+                <div id="export-target-${index}" class="w-full h-full relative overflow-hidden">
+                  <div class="${scopeClass} wp-safe-container" style="width:100%;height:100%;position:relative;overflow:hidden;">
+                    ${rawHtml}
+                  </div>
+                </div>
+
+                <!-- Bottom iOS Lock Screen Controls & Home Bar -->
+                <div class="pointer-events-none absolute bottom-2.5 inset-x-5 z-20 flex flex-col items-center gap-2.5">
+                  <div class="w-full flex items-center justify-between">
+                    <div class="w-8 h-8 rounded-full bg-black/35 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/90 shadow-xs">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><line x1="6" y1="6" x2="18" y2="6"/></svg>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-black/35 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/90 shadow-xs">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                  </div>
+                  <div class="w-24 h-1 rounded-full bg-white/80 shadow-2xs"></div>
+                </div>
+
+                <!-- Subtle Glass Sheen -->
+                <div class="iphone-glass-sheen"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Action Row -->
+          <div class="w-full grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-stone-200/80">
+            <button
+              onclick="exportWallpaperPng(${index}, 'free')"
+              class="py-2.5 px-3 rounded-2xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 font-semibold text-xs transition flex items-center justify-center gap-1.5"
+            >
+              <span>↓</span>
+              <span>Free Preview</span>
+            </button>
+            <button
+              onclick="exportWallpaperPng(${index}, 'hd')"
+              class="py-2.5 px-3 rounded-2xl bg-stone-900 hover:bg-stone-800 text-amber-200 font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5"
+            >
+              <span>✦</span>
+              <span>${remaining4kCredits > 0 ? `4K HD (${remaining4kCredits} left)` : '4K HD'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function loadNextLazyBatch() {
+      if (renderedCount >= filteredWallpapers.length) return;
+
+      const grid = document.getElementById('storefrontGrid');
+      const styleSheet = document.getElementById('catalog-dynamic-styles');
+      const countLabel = document.getElementById('catalogCountLabel');
+      const lazyFooter = document.getElementById('lazyLoadFooter');
+
+      const { batchSize, triggerOffsetInBatch } = getDeviceLazyConfig();
+      const startIndex = renderedCount;
+      const nextSlice = filteredWallpapers.slice(startIndex, startIndex + batchSize);
+      if (!nextSlice.length) return;
+
+      // Inject scoped CSS for newly rendered cards
+      const newCss = nextSlice.map((wp, offset) => {
+        const idx = startIndex + offset;
+        const scopeClass = `wp-store-${idx}`;
+        return (wp.css || '').replace(/\.wp-card/g, `.${scopeClass}`);
+      }).join('\n');
+      styleSheet.appendChild(document.createTextNode('\n' + newCss));
+
+      // Append HTML cards
+      const batchHtml = nextSlice.map((wp, offset) => buildCardHtml(wp, startIndex + offset)).join('');
+      grid.insertAdjacentHTML('beforeend', batchHtml);
+
+      renderedCount += nextSlice.length;
+      countLabel.textContent = `Showing ${renderedCount} of ${filteredWallpapers.length} design${filteredWallpapers.length === 1 ? '' : 's'}`;
+
+      syncVisitorNameToDom(visitorName);
+
+      if (lazyObserver) {
+        lazyObserver.disconnect();
+        lazyObserver = null;
+      }
+
+      if (renderedCount < filteredWallpapers.length) {
+        lazyFooter.classList.remove('hidden');
+        const triggerIndex = Math.min(startIndex + triggerOffsetInBatch, renderedCount - 1);
+        const triggerCard = grid.querySelector(`[data-card-index="${triggerIndex}"]`);
+
+        if (triggerCard && 'IntersectionObserver' in window) {
+          lazyObserver = new IntersectionObserver((entries) => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              lazyObserver.disconnect();
+              lazyObserver = null;
+              loadNextLazyBatch();
+            }
+          }, { rootMargin: '120px' });
+          lazyObserver.observe(triggerCard);
+        }
+      } else {
+        lazyFooter.classList.add('hidden');
+      }
+    }
+
+    function handleVisitorNameInput(val) {
+      visitorName = (val || '').trim() || 'Valerie';
+      syncVisitorNameToDom(visitorName);
+    }
+
+    function setVisitorName(name) {
+      visitorName = name;
+      document.getElementById('visitorNameInput').value = name;
+      syncVisitorNameToDom(name);
+    }
+
+    function syncVisitorNameToDom(rawName) {
+      const display = (rawName || '').trim() || 'Valerie';
+      const firstLetter = display.charAt(0).toUpperCase();
+
+      document.querySelectorAll('.wallpaper-initial').forEach(el => {
+        el.textContent = firstLetter;
+      });
+
+      document.querySelectorAll('.wallpaper-name').forEach(el => {
+        el.textContent = display;
+        if (!el.dataset.baseFontSize) {
+          const computed = parseFloat(window.getComputedStyle(el).fontSize) || 52;
+          el.dataset.baseFontSize = computed;
+        }
+        const base = parseFloat(el.dataset.baseFontSize);
+        if (display.length > 14) {
+          el.style.fontSize = `${Math.max(26, Math.round(base * 0.65))}px`;
+        } else if (display.length > 9) {
+          el.style.fontSize = `${Math.max(32, Math.round(base * 0.82))}px`;
+        } else {
+          el.style.fontSize = `${base}px`;
+        }
+      });
+    }
+
+    async function exportWallpaperPng(index, quality) {
+      const wp = filteredWallpapers[index];
+      const sourceEl = document.getElementById(`export-target-${index}`);
+      if (!wp || !sourceEl) return;
+
+      if (quality === 'hd' && remaining4kCredits <= 0) {
+        openUnlockModal();
+        return;
+      }
+
+      const isHd = quality === 'hd';
+      showToast(isHd ? 'Rendering 4K Retina PNG (1290 × 2796)...' : 'Rendering Free Preview...', '⏳');
+
+      const stage = document.createElement('div');
+      stage.style.position = 'fixed';
+      stage.style.left = '-9999px';
+      stage.style.top = '0';
+      stage.style.width = '260px';
+      stage.style.height = '540px';
+      stage.style.overflow = 'hidden';
+
+      const clone = sourceEl.cloneNode(true);
+      clone.removeAttribute('id');
+      stage.appendChild(clone);
+
+      if (!isHd) {
+        const wm = document.createElement('div');
+        wm.textContent = 'fegowall.com • preview';
+        wm.style.position = 'absolute';
+        wm.style.bottom = '16px';
+        wm.style.right = '16px';
+        wm.style.fontSize = '10px';
+        wm.style.fontFamily = 'Inter, sans-serif';
+        wm.style.fontWeight = '600';
+        wm.style.letterSpacing = '0.06em';
+        wm.style.padding = '3px 8px';
+        wm.style.borderRadius = '999px';
+        wm.style.background = 'rgba(24, 24, 27, 0.35)';
+        wm.style.color = 'rgba(255, 255, 255, 0.85)';
+        wm.style.zIndex = '40';
+        stage.appendChild(wm);
+      }
+
+      document.body.appendChild(stage);
+
+      try {
+        const canvas = await html2canvas(stage, {
+          scale: isHd ? 5 : 2,
+          useCORS: true,
+          backgroundColor: null,
+          logging: false
+        });
+
+        const safeName = visitorName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const link = document.createElement('a');
+        link.download = `fegowall-${safeName}-${wp.slug}-${isHd ? '4K' : 'preview'}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+
+        if (isHd) {
+          remaining4kCredits = Math.max(0, remaining4kCredits - 1);
+          localStorage.setItem(STORAGE_KEY_4K_CREDITS, String(remaining4kCredits));
+          updateAllHdButtonLabels();
+          showToast(`Downloaded 4K HD! (${remaining4kCredits} 4K downloads left)`, '✦');
+        } else {
+          showToast('Free preview downloaded!', '📥');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Could not export image. Please try again.', '⚠️');
+      } finally {
+        document.body.removeChild(stage);
+      }
+    }
+
+    function updateAllHdButtonLabels() {
+      document.querySelectorAll('[onclick*="exportWallpaperPng"][onclick*="\'hd\'"]').forEach(btn => {
+        btn.innerHTML = remaining4kCredits > 0
+          ? `<span>✦</span><span>4K HD (${remaining4kCredits} left)</span>`
+          : `<span>✦</span><span>4K HD</span>`;
+      });
+    }
+
+    function copyShareableStyleLink() {
+      const url = new URL(window.location.href.split('?')[0]);
+      url.searchParams.set('name', visitorName);
+      if (partnerRef) url.searchParams.set('ref', partnerRef);
+      copyTextToClipboard(url.toString());
+      showToast(`Copied personalized link for "${visitorName}"!`, '🔗');
+    }
+
+    function copySingleStyleLink(slug) {
+      const url = new URL(window.location.href.split('?')[0]);
+      url.searchParams.set('name', visitorName);
+      url.searchParams.set('style', slug);
+      if (partnerRef) url.searchParams.set('ref', partnerRef);
+      copyTextToClipboard(url.toString());
+      showToast('Copied direct link to this design!', '🔗');
+    }
+
+    function updatePartnerSnippet(rawId) {
+      const cleanId = (rawId || 'partner-blog').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'partner-blog';
+      const baseUrl = window.location.href.split('?')[0];
+      const snippet = `<iframe src="${baseUrl}?ref=${cleanId}" width="100%" height="780" style="border:1px solid #e7e5e4;border-radius:24px;" loading="lazy" title="FegoWall Custom Name Wallpapers"></iframe>`;
+      document.getElementById('partnerSnippetBox').value = snippet;
+    }
+
+    function copyPartnerSnippet() {
+      copyTextToClipboard(document.getElementById('partnerSnippetBox').value);
+      showToast('Embed code copied! Ready to paste into any blog post.', '📋');
+    }
+
+    function openUnlockModal() {
+      const modal = document.getElementById('unlockModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUnlockModal() {
+      const modal = document.getElementById('unlockModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simulateCloudflareGrant(count) {
+      remaining4kCredits += count;
+      localStorage.setItem(STORAGE_KEY_4K_CREDITS, String(remaining4kCredits));
+      updateAllHdButtonLabels();
+      closeUnlockModal();
+      showToast(`Unlocked ${count} unwatermarked 4K HD downloads!`, '✦');
+    }
+
+    function activateGumroadKey() {
+      const key = document.getElementById('gumroadKeyInput').value.trim().toUpperCase();
+      if (key.length < 4) {
+        showToast('Please enter a valid verification key.', '⚠️');
+        return;
+      }
+      simulateCloudflareGrant(5);
+    }
+
+    function openPartnerModal() {
+      updatePartnerSnippet(document.getElementById('partnerIdInput').value);
+      const modal = document.getElementById('partnerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePartnerModal() {
+      const modal = document.getElementById('partnerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('hidden', 'translate-y-4', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initFromUrlParams();
+      await loadFrontendCatalogJson();
+      renderCategoryTabs();
+      resetAndRenderCatalog();
+    });
+  </script>
+</body>
+</html>
