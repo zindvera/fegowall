@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Program (50% Revenue Share) — FegoWall</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Luxury Editorial & Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Italiana&family=JetBrains+Mono:wght@500;600&family=La+Belle+Aurore&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Sacramento&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f1ec;
+      background-image: radial-gradient(#dcd6cd 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #1c1917;
+    }
+
+    .font-grotesk { font-family: 'Space Grotesk', sans-serif; }
+    .font-serif-editorial { font-family: 'Playfair Display', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Vertical Photorealistic iPad Pro Titanium Mockup (Tablet & Desktop View) */
+    .ipad-pro-chassis {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      height: 820px;
+      margin: 0 auto;
+      padding: 11px;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #d8d4cb 0%, #9e9990 30%, #6f6b64 58%, #bab5ab 84%, #e5e1d9 100%);
+      box-shadow:
+        0 32px 64px -16px rgba(24, 24, 27, 0.34),
+        0 12px 24px -10px rgba(24, 24, 27, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ipad-btn-top-power {
+      position: absolute;
+      top: -3px;
+      right: 52px;
+      width: 44px;
+      height: 3px;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(90deg, #c9c4ba, #7c776f);
+    }
+    .ipad-btn-vol-up {
+      position: absolute;
+      right: -3px;
+      top: 72px;
+      width: 3px;
+      height: 34px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .ipad-btn-vol-down {
+      position: absolute;
+      right: -3px;
+      top: 114px;
+      width: 3px;
+      height: 34px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+
+    .ipad-pro-bezel {
+      background: #09090b;
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ipad-camera-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #3b5998 0%, #111827 60%, #030712 100%);
+      box-shadow: inset 0 0 1.5px rgba(147, 197, 253, 0.7);
+    }
+
+    .ipad-pro-screen {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Photorealistic iPhone 16 Pro Titanium Mockup (Phone View) */
+    .iphone-pro-chassis {
+      position: relative;
+      width: 100%;
+      max-width: 368px;
+      height: 752px;
+      margin: 0 auto;
+      padding: 9px;
+      border-radius: 52px;
+      background: linear-gradient(145deg, #d6d2c9 0%, #9b968d 28%, #6e6a63 55%, #b8b3a9 82%, #e3dfd7 100%);
+      box-shadow:
+        0 28px 56px -14px rgba(24, 24, 27, 0.36),
+        0 10px 20px -8px rgba(24, 24, 27, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 0.78),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .iphone-btn-action {
+      position: absolute;
+      left: -3px;
+      top: 105px;
+      width: 3px;
+      height: 24px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .iphone-btn-vol-up {
+      position: absolute;
+      left: -3px;
+      top: 146px;
+      width: 3px;
+      height: 44px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .iphone-btn-vol-down {
+      position: absolute;
+      left: -3px;
+      top: 200px;
+      width: 3px;
+      height: 44px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+    .iphone-btn-power {
+      position: absolute;
+      right: -3px;
+      top: 166px;
+      width: 3px;
+      height: 64px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #c9c4ba, #7c776f);
+    }
+
+    .iphone-pro-bezel {
+      background: #09090b;
+      border-radius: 44px;
+      padding: 4px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .iphone-pro-screen {
+      background: #ffffff;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .iphone-dynamic-island {
+      width: 82px;
+      height: 22px;
+      background: #050506;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 7px;
+    }
+
+    .iphone-camera-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #3b5998 0%, #111827 60%, #030712 100%);
+    }
+
+    /* Inner Phone Wallpaper Cards — Exact 260:540 Proportion for Edge-to-Edge Fit */
+    .demo-mini-phone {
+      position: relative;
+      width: 196px;
+      height: 392px;
+      padding: 6px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #d6d2c9 0%, #9b968d 28%, #6e6a63 55%, #b8b3a9 82%, #e3dfd7 100%);
+      box-shadow: 0 14px 28px -8px rgba(24, 24, 27, 0.24), inset 0 1px 1.5px rgba(255, 255, 255, 0.75);
+      user-select: none;
+    }
+
+    .demo-mini-phone-mobile {
+      position: relative;
+      width: 128px;
+      height: 256px;
+      padding: 5px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #d6d2c9 0%, #9b968d 28%, #6e6a63 55%, #b8b3a9 82%, #e3dfd7 100%);
+      box-shadow: 0 12px 24px -8px rgba(24, 24, 27, 0.24), inset 0 1px 1.5px rgba(255, 255, 255, 0.75);
+      user-select: none;
+    }
+
+    .demo-mini-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 31px;
+      background: #09090b;
+      padding: 3px;
+      position: relative;
+    }
+
+    .demo-mini-phone-mobile .demo-mini-screen {
+      border-radius: 22px;
+      padding: 2.5px;
+    }
+
+    .demo-mini-display {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: #141416;
+    }
+
+    .demo-mini-phone-mobile .demo-mini-display {
+      border-radius: 20px;
+    }
+
+    .demo-mini-island {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 15px;
+      background: #050506;
+      border-radius: 9999px;
+      z-index: 30;
+    }
+
+    .demo-mini-phone-mobile .demo-mini-island {
+      top: 6px;
+      width: 38px;
+      height: 10px;
+    }
+
+    .demo-scale-tablet {
+      width: 260px;
+      height: 540px;
+      transform: scale(0.692);
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-scale-mobile {
+      width: 260px;
+      height: 540px;
+      transform: scale(0.452);
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Safe Containment for Vertical One-Line Art Names */
+    .wp-safe-container .name-wrap {
+      left: 44px !important;
+      top: 305px !important;
+      transform: translate(-50%, -50%) rotate(-90deg) !important;
+      transform-origin: center center !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wp-safe-container .wallpaper-name {
+      max-width: 195px;
+      overflow: visible;
+    }
+  </style>
+
+  <!-- Scoped Dynamic Styles Loaded From ./designs/phone-wallpapers.json -->
+  <style id="partner-preview-styles"></style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-baseline font-grotesk font-bold text-2xl tracking-tight select-none">
+        <span class="text-stone-950">Fego</span><span class="italic bg-gradient-to-r from-[#b58969] via-[#d49a6a] to-[#f4a978] bg-clip-text text-transparent pr-1">Wall</span>
+      </a>
+
+      <a href="index.html" class="text-xs sm:text-sm font-semibold text-stone-700 hover:text-stone-950 bg-white hover:bg-stone-100 border border-stone-200 px-3.5 py-2 rounded-xl transition shadow-2xs">
+        ← Back to Wallpapers
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-grow w-full space-y-10">
+
+    <!-- A. Focused Hero -->
+    <div class="text-center max-w-2xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100/80 border border-amber-300/70 text-xs font-bold text-amber-900 uppercase tracking-wider">
+        <span>✦ 50% Partner Commission</span>
+      </div>
+
+      <h1 class="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 leading-[1.15]">
+        Monetize Your <span class="italic font-normal text-stone-700">Lifestyle or iOS Blog</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl mx-auto">
+        Embed our live custom-name lock-screen studio inside your articles and earn <strong>50% commission</strong> on every 4K wallpaper pack your readers unlock.
+      </p>
+    </div>
+
+    <!-- B. Clean Vertical 3-Step List -->
+    <section class="bg-white/90 border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-2xs space-y-4">
+      <h2 class="font-grotesk text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-900">
+        3 Quick Steps
+      </h2>
+
+      <ol class="space-y-3 text-sm sm:text-base text-stone-800 font-medium">
+        <li class="flex items-baseline gap-3">
+          <span class="font-mono-code text-xs sm:text-sm font-bold text-stone-400 shrink-0">1.</span>
+          <span>
+            <a href="https://gumroad.com" target="_blank" rel="noopener noreferrer"
+              class="text-stone-950 font-semibold underline underline-offset-4 decoration-[#d49a6a] hover:text-stone-700">Apply to become an affiliate</a> on Gumroad
+          </span>
+        </li>
+
+        <li class="flex items-baseline gap-3">
+          <span class="font-mono-code text-xs sm:text-sm font-bold text-stone-400 shrink-0">2.</span>
+          <span>Approved? Paste your Gumroad affiliate link below & copy the embed code</span>
+        </li>
+
+        <li class="flex items-baseline gap-3">
+          <span class="font-mono-code text-xs sm:text-sm font-bold text-stone-400 shrink-0">3.</span>
+          <span>Paste the snippet anywhere inside your blog post</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- C. Clean Embed Builder -->
+    <section class="bg-white/90 border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <label for="affInput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-900">
+            Your Gumroad Affiliate URL
+          </label>
+          <a href="https://gumroad.com" target="_blank" rel="noopener noreferrer"
+            class="text-xs font-bold text-stone-800 hover:underline transition">
+            Get Affiliate Link ↗
+          </a>
+        </div>
+        <input
+          type="url"
+          id="affInput"
+          placeholder="https://gumroad.com/a/725064035/fegowall"
+          class="w-full bg-stone-50 border border-stone-200 rounded-2xl px-4 py-3.5 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-900 focus:bg-white transition font-mono-code"
+        />
+        <p id="affStatusHint" class="text-xs text-stone-500">
+          Paste your <code class="font-mono-code text-stone-800 bg-stone-100 px-1.5 py-0.5 rounded">gumroad.com/a/...</code> link to attach 50% commission tracking automatically.
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="embedCodeOutput" class="block text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-900">
+            Auto-Resizing Embed Code
+          </label>
+          <button
+            type="button"
+            onclick="copyEmbedCode()"
+            class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-200 text-xs font-grotesk font-bold transition shadow-2xs active:scale-95"
+          >
+            Copy Code
+          </button>
+        </div>
+
+        <textarea
+          id="embedCodeOutput"
+          rows="5"
+          readonly
+          class="w-full bg-stone-950 text-emerald-300 border border-stone-800 rounded-2xl p-4 text-xs font-mono-code leading-relaxed focus:outline-none resize-none"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- D. Realistic Vertical Tablet (Tablet & Desktop) & Phone (Mobile) Blog Preview -->
+    <section class="space-y-5 pt-2">
+      <div class="text-center space-y-1">
+        <h2 class="font-grotesk text-sm sm:text-base font-bold uppercase tracking-wider text-stone-900">
+          How It Looks Inside Your Blog Post
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-500">
+          Embedded seamlessly inside an iOS aesthetic setup or name-meaning article
+        </p>
+      </div>
+
+      <!-- TABLET & DESKTOP VIEW: Vertical Photorealistic iPad Pro Titanium Frame -->
+      <div class="hidden sm:block">
+        <div class="ipad-pro-chassis">
+          <!-- Hardware Top & Side Buttons -->
+          <div class="ipad-btn-top-power"></div>
+          <div class="ipad-btn-vol-up"></div>
+          <div class="ipad-btn-vol-down"></div>
+
+          <div class="ipad-pro-bezel">
+            <!-- Top Bezel Front Camera Lens -->
+            <div class="flex justify-center pb-2">
+              <div class="ipad-camera-dot"></div>
+            </div>
+
+            <!-- Vertical iPad Screen -->
+            <div class="ipad-pro-screen">
+              <!-- iPadOS Status Bar -->
+              <div class="bg-stone-50 px-5 pt-2 pb-1 flex items-center justify-between text-[11px] font-semibold text-stone-800 select-none">
+                <span>9:41 AM &nbsp; Tue Nov 24</span>
+                <div class="flex items-center gap-2">
+                  <span>5G</span>
+                  <span class="inline-block w-4 h-2.5 rounded-[3px] border border-stone-800 p-[1px]">
+                    <span class="block w-full h-full bg-stone-800 rounded-[1px]"></span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- iPadOS Safari Address Bar -->
+              <div class="bg-stone-50/95 border-b border-stone-200/80 px-5 py-2 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="flex-1 max-w-md mx-auto bg-white border border-stone-200/90 rounded-xl px-3 py-1 text-center text-xs font-mono-code text-stone-600 truncate shadow-2xs">
+                  🔒 minimaldesk.co/aesthetic-iphone-lock-screen-ideas
+                </div>
+                <div class="w-10 text-right text-stone-400 text-xs font-semibold">+</div>
+              </div>
+
+              <!-- Vertical Blog Post Content (Scrollable inside real iPad viewport) -->
+              <article class="relative bg-white flex-1 overflow-y-auto">
+                <div class="px-6 py-3 bg-gradient-to-b from-stone-50 to-white border-b border-stone-100 select-none">
+                  <p class="text-xs text-stone-400 leading-relaxed line-clamp-2">
+                    ...once you have arranged your home-screen widgets in muted warm tones, matching your lock-screen wallpaper ties the entire minimal aesthetic together:
+                  </p>
+                </div>
+
+                <div class="px-6 py-5 space-y-4">
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#b58969]">
+                      03 · Personalized Monogram Lock Screens
+                    </div>
+                    <h3 class="font-serif-editorial text-xl font-bold text-stone-900 leading-snug">
+                      Preview Your Name in Luxury Calligraphy Before Downloading
+                    </h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                      Type your name into the live studio below to preview how it looks on an iPhone lock screen:
+                    </p>
+                  </div>
+
+                  <!-- Native Embedded FegoWall Widget Preview (6 Designs, 2 Per Row) -->
+                  <div class="bg-[#f7f4ef] border border-stone-200/90 rounded-3xl overflow-hidden shadow-xs">
+                    <div class="bg-white px-5 py-3 border-b border-stone-200/80 flex items-center justify-between">
+                      <span class="inline-flex items-baseline font-grotesk font-bold text-lg tracking-tight select-none">
+                        <span class="text-stone-950">Fego</span><span class="italic bg-gradient-to-r from-[#b58969] via-[#d49a6a] to-[#f4a978] bg-clip-text text-transparent pr-1">Wall</span>
+                      </span>
+                      <span class="text-[10px] font-bold uppercase tracking-widest bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full">Live Preview</span>
+                    </div>
+
+                    <div class="p-4 space-y-4">
+                      <div class="bg-white p-2 rounded-2xl border border-stone-200 flex items-center gap-2">
+                        <span class="pl-2 text-sm">✒️</span>
+                        <input
+                          type="text"
+                          value="Valerie"
+                          maxlength="24"
+                          oninput="syncPartnerPreviewName(this.value)"
+                          class="preview-name-input w-full text-sm font-medium text-stone-900 bg-transparent focus:outline-none"
+                        />
+                      </div>
+
+                      <!-- 2 Phone Wallpapers Per Row in Tablet/Desktop View (6 Total Designs) -->
+                      <div id="tabletDemoGrid" class="grid grid-cols-2 gap-4 justify-items-center"></div>
+
+                      <a href="index.html" class="block w-full py-3 px-4 rounded-2xl bg-stone-900 hover:bg-stone-800 text-amber-200 font-grotesk font-bold text-xs text-center transition">
+                        Explore All Designs & Download →
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 space-y-1.5">
+                    <h4 class="font-grotesk text-sm font-bold text-stone-900">
+                      04 · Applying Depth Effect & Minimalist Date Widgets
+                    </h4>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                      Save your custom PNG to Photos, set it as your Lock Screen, and pair it with a warm neutral tint so the script sits effortlessly below the clock.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- iPadOS Home Indicator Bar -->
+              <div class="py-2.5 flex justify-center bg-white border-t border-stone-100">
+                <div class="w-32 h-1 bg-stone-900/80 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHONE VIEW: Photorealistic iPhone 16 Pro Titanium Frame -->
+      <div class="block sm:hidden">
+        <div class="iphone-pro-chassis">
+          <!-- Hardware Side Buttons -->
+          <div class="iphone-btn-action"></div>
+          <div class="iphone-btn-vol-up"></div>
+          <div class="iphone-btn-vol-down"></div>
+          <div class="iphone-btn-power"></div>
+
+          <div class="iphone-pro-bezel">
+            <div class="iphone-pro-screen">
+              <!-- iOS Dynamic Island & Status Bar -->
+              <div class="bg-white px-5 pt-2.5 pb-2 flex items-center justify-between text-xs font-semibold text-stone-900 select-none">
+                <span>9:41</span>
+                <div class="iphone-dynamic-island">
+                  <div class="iphone-camera-lens"></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px]">5G</span>
+                  <span class="inline-block w-4 h-2 rounded-[2px] border border-stone-900 p-[1px]">
+                    <span class="block w-full h-full bg-stone-900 rounded-[1px]"></span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Mobile Safari Address Bar -->
+              <div class="px-3.5 pb-2.5 border-b border-stone-100 bg-white">
+                <div class="bg-stone-100 rounded-xl px-3 py-1.5 text-center text-xs font-mono-code text-stone-500 truncate">
+                  🔒 minimaldesk.co/iphone-lock-screens
+                </div>
+              </div>
+
+              <!-- Mobile Blog Article Body (Scrollable inside real iPhone viewport) -->
+              <article class="bg-white p-3 space-y-3 flex-1 overflow-y-auto">
+                <div class="space-y-1 px-0.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#b58969]">
+                    03 · Custom Monograms
+                  </span>
+                  <h3 class="font-serif-editorial text-lg font-bold text-stone-900 leading-snug">
+                    Preview Your Name Live
+                  </h3>
+                  <p class="text-xs text-stone-600 leading-relaxed">
+                    Type your name below to preview luxury calligraphy lock screens right inside this article:
+                  </p>
+                </div>
+
+                <!-- Native Embedded FegoWall Widget Preview in Phone View (6 Designs, 2 Per Row) -->
+                <div class="bg-[#f7f4ef] border border-stone-200/90 rounded-2xl overflow-hidden shadow-2xs">
+                  <div class="bg-white px-3.5 py-2.5 border-b border-stone-200/80 flex items-center justify-between">
+                    <span class="inline-flex items-baseline font-grotesk font-bold text-base tracking-tight select-none">
+                      <span class="text-stone-950">Fego</span><span class="italic bg-gradient-to-r from-[#b58969] via-[#d49a6a] to-[#f4a978] bg-clip-text text-transparent pr-1">Wall</span>
+                    </span>
+                    <span class="text-[9px] font-bold uppercase tracking-widest bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">Live</span>
+                  </div>
+
+                  <div class="p-2 space-y-2.5">
+                    <div class="bg-white p-1.5 rounded-xl border border-stone-200 flex items-center gap-1.5">
+                      <span class="pl-1.5 text-xs">✒️</span>
+                      <input
+                        type="text"
+                        value="Valerie"
+                        maxlength="24"
+                        oninput="syncPartnerPreviewName(this.value)"
+                        class="preview-name-input w-full text-xs font-medium text-stone-900 bg-transparent focus:outline-none"
+                      />
+                    </div>
+
+                    <!-- 2 Phone Wallpapers Per Row in Phone View (6 Total Designs) -->
+                    <div id="mobileDemoGrid" class="grid grid-cols-2 gap-1.5 justify-items-center"></div>
+
+                    <a href="index.html" class="block w-full text-center py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-200 font-grotesk font-bold text-xs transition">
+                      Explore All Designs & Download →
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- iOS Home Indicator Bar -->
+              <div class="py-2.5 flex justify-center bg-white border-t border-stone-100">
+                <div class="w-28 h-1 bg-stone-900/80 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200/80 bg-white/60 py-7 mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <div class="flex items-center gap-2">
+        <span class="font-grotesk font-bold text-stone-800 text-sm">FegoWall</span>
+        <span>•</span>
+        <span>Minimalist Monogram & Signature Lock Screens</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-stone-800 underline">Wallpaper Storefront</a>
+        <a href="partnership.html" class="font-semibold text-stone-800">Partners (50%)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 bg-stone-900 text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+    <span id="toastMessage">Embed code copied</span>
+  </div>
+
+  <script>
+    const affInput = document.getElementById('affInput');
+    const affStatusHint = document.getElementById('affStatusHint');
+    const embedCodeOutput = document.getElementById('embedCodeOutput');
+    let demoPreviewName = 'Valerie';
+
+    function getEmbedBaseUrl() {
+      return new URL('embed.html', window.location.href).toString();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildInnerWallpaperHtml(wp, name) {
+      const initialChar = (name || 'V').trim().charAt(0).toUpperCase();
+      let rawHtml = (wp.html || '').trim();
+      const cssStr = wp.css || '';
+
+      if (!rawHtml.includes('wallpaper-name')) {
+        if (cssStr.includes('.arch-frame')) {
+          rawHtml = `<div class="arch-frame"><span class="wallpaper-initial">{{INITIAL}}</span><h2 class="wallpaper-name">{{NAME}}</h2></div>`;
+        } else if (cssStr.includes('svg')) {
+          const inkMatch = cssStr.match(/\.wallpaper-name\s*\{[^}]*color:\s*([^;\}]+)/i);
+          const lineStroke = inkMatch ? inkMatch[1].trim() : 'currentColor';
+          rawHtml = `<svg viewBox="0 0 260 540" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 0 C40 85, 56 155, 45 225" stroke="${escapeHtml(lineStroke)}" stroke-opacity="0.82" stroke-width="1.25" stroke-linecap="round"/><path d="M45 385 C38 440, 52 490, 45 540" stroke="${escapeHtml(lineStroke)}" stroke-opacity="0.82" stroke-width="1.25" stroke-linecap="round"/></svg><div class="name-wrap"><span class="wallpaper-name">{{NAME}}</span></div>`;
+        } else if (rawHtml.includes('{{INITIAL}}')) {
+          rawHtml = `<span class="wallpaper-initial">{{INITIAL}}</span><h2 class="wallpaper-name">{{NAME}}</h2>`;
+        } else {
+          rawHtml = `<h2 class="wallpaper-name">{{NAME}}</h2>`;
+        }
+      }
+
+      return rawHtml
+        .replace(/\{\{NAME\}\}/g, escapeHtml(name))
+        .replace(/\{\{INITIAL\}\}/g, escapeHtml(initialChar));
+    }
+
+    function renderMiniDemoCard(wp, idx, isMobile) {
+      const scopeClass = `wp-partner-demo-${idx}`;
+      const chassisClass = isMobile ? 'demo-mini-phone-mobile' : 'demo-mini-phone';
+      const scaleClass = isMobile ? 'demo-scale-mobile' : 'demo-scale-tablet';
+      const innerHtml = buildInnerWallpaperHtml(wp, demoPreviewName);
+      const clockTopClass = isMobile ? 'top-4' : 'top-7';
+      const dateTextClass = isMobile ? 'text-[5px]' : 'text-[7px]';
+      const timeTextClass = isMobile ? 'text-[22px]' : 'text-[34px]';
+      const homeBarWidthClass = isMobile ? 'w-9' : 'w-14';
+      const miniControlClass = isMobile ? 'w-3.5 h-3.5 text-[6px]' : 'w-5 h-5 text-[9px]';
+      const bottomControlsInset = isMobile ? 'bottom-1.5 inset-x-2.5 gap-1' : 'bottom-2 inset-x-3.5 gap-1.5';
+      const cardPaddingClass = isMobile ? 'p-1.5 rounded-2xl' : 'p-3 rounded-2xl';
+      const freeBtnLabel = isMobile ? 'Preview' : 'Free Preview';
+      const btnTextClass = isMobile
+        ? 'text-[9.5px] leading-none py-1.5 px-1 rounded-lg whitespace-nowrap'
+        : 'text-[11px] leading-none py-2 px-2 rounded-xl whitespace-nowrap';
+
+      return `
+        <div class="w-full flex flex-col items-center bg-white/95 border border-stone-200/90 ${cardPaddingClass} shadow-2xs">
+          <div class="w-full flex items-center justify-between gap-1 mb-2 px-0.5">
+            <span class="${isMobile ? 'text-[10px]' : 'text-xs'} font-grotesk font-bold text-stone-900 truncate">${escapeHtml(wp.title)}</span>
+          </div>
+          <div class="${chassisClass}">
+            <div class="demo-mini-screen">
+              <div class="demo-mini-display">
+                <div class="demo-mini-island"></div>
+                <div class="pointer-events-none absolute ${clockTopClass} inset-x-0 z-20 flex flex-col items-center text-center mix-blend-difference text-white/90">
+                  <span class="${dateTextClass} font-medium tracking-widest uppercase opacity-85">Tuesday, Nov 24</span>
+                  <span class="${timeTextClass} font-normal tracking-tight leading-none mt-0.5 font-grotesk">9:41</span>
+                </div>
+                <div class="${scaleClass}">
+                  <div class="${scopeClass} wp-safe-container" style="width:100%;height:100%;position:relative;overflow:hidden;">
+                    ${innerHtml}
+                  </div>
+                </div>
+                <div class="pointer-events-none absolute ${bottomControlsInset} z-20 flex flex-col items-center">
+                  <div class="w-full flex items-center justify-between">
+                    <span class="${miniControlClass} rounded-full bg-black/35 border border-white/15 flex items-center justify-center text-white/90">🔦</span>
+                    <span class="${miniControlClass} rounded-full bg-black/35 border border-white/15 flex items-center justify-center text-white/90">📷</span>
+                  </div>
+                  <div class="${homeBarWidthClass} h-0.5 rounded-full bg-white/85"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Single-Line Action Buttons Matching Homepage -->
+          <div class="w-full grid grid-cols-2 gap-1.5 mt-2.5 pt-2 border-t border-stone-200/80">
+            <a href="index.html?name=${encodeURIComponent(demoPreviewName)}&style=${encodeURIComponent(wp.slug)}" class="border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 font-semibold ${btnTextClass} transition flex items-center justify-center gap-0.5">
+              <span>↓</span>
+              <span>${freeBtnLabel}</span>
+            </a>
+            <a href="index.html?name=${encodeURIComponent(demoPreviewName)}&style=${encodeURIComponent(wp.slug)}" class="bg-stone-900 hover:bg-stone-800 text-amber-200 font-semibold ${btnTextClass} shadow-2xs transition flex items-center justify-center gap-0.5">
+              <span>✦</span>
+              <span>4K HD</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadPartnerDevicePreviews() {
+      const tabletGrid = document.getElementById('tabletDemoGrid');
+      const mobileGrid = document.getElementById('mobileDemoGrid');
+      const styleEl = document.getElementById('partner-preview-styles');
+
+      try {
+        const res = await fetch('./designs/phone-wallpapers.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const allData = await res.json();
+        if (!Array.isArray(allData) || allData.length === 0) return;
+
+        const latestSix = [...allData].reverse().slice(0, 6);
+
+        styleEl.textContent = latestSix.map((wp, idx) => {
+          const scopeClass = `wp-partner-demo-${idx}`;
+          return (wp.css || '').replace(/\.wp-card/g, `.${scopeClass}`);
+        }).join('\n');
+
+        if (tabletGrid) {
+          tabletGrid.innerHTML = latestSix.map((wp, idx) => renderMiniDemoCard(wp, idx, false)).join('');
+        }
+        if (mobileGrid) {
+          mobileGrid.innerHTML = latestSix.map((wp, idx) => renderMiniDemoCard(wp, idx, true)).join('');
+        }
+      } catch (err) {
+        console.error('Failed to load partner demo wallpapers:', err);
+      }
+    }
+
+    function syncPartnerPreviewName(val) {
+      demoPreviewName = (val || '').trim() || 'Valerie';
+      const firstLetter = demoPreviewName.charAt(0).toUpperCase();
+
+      document.querySelectorAll('.preview-name-input').forEach(inp => {
+        if (inp.value !== val) inp.value = val;
+      });
+      document.querySelectorAll('.wallpaper-initial').forEach(el => {
+        el.textContent = firstLetter;
+      });
+      document.querySelectorAll('.wallpaper-name').forEach(el => {
+        el.textContent = demoPreviewName;
+      });
+    }
+
+    function isValidGumroadUrl(raw) {
+      if (!raw) return false;
+      try {
+        const parsed = new URL(raw.trim());
+        const host = parsed.hostname.toLowerCase();
+        return (
+          parsed.protocol === 'https:' &&
+          (host === 'gumroad.com' || host.endsWith('.gumroad.com'))
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function buildSnippet(affUrl) {
+      const base = getEmbedBaseUrl();
+      const srcUrl = affUrl
+        ? `${base}?aff=${encodeURIComponent(affUrl)}`
+        : base;
+
+      return `<iframe id="fegowall-widget" src="${srcUrl}" title="FegoWall Custom Name Lock-Screen Wallpapers" style="width:100%;max-width:860px;min-height:620px;border:0;border-radius:24px;overflow:hidden;" loading="lazy"></iframe>
+<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="fegowall-embed-resize"&&e.data.height){var f=document.getElementById("fegowall-widget");if(f)f.style.height=e.data.height+"px";}});<\/script>`;
+    }
+
+    function updateGenerator() {
+      const raw = affInput.value.trim();
+
+      if (!raw) {
+        affStatusHint.innerHTML = `Paste your <code class="font-mono-code text-stone-800 bg-stone-100 px-1.5 py-0.5 rounded">gumroad.com/a/...</code> link to attach 50% commission tracking automatically.`;
+        affStatusHint.className = 'text-xs text-stone-500';
+        embedCodeOutput.value = buildSnippet('');
+        return;
+      }
+
+      if (isValidGumroadUrl(raw)) {
+        affStatusHint.textContent = '✓ Valid Gumroad affiliate link attached to your embed snippet.';
+        affStatusHint.className = 'text-xs text-emerald-700 font-semibold';
+        embedCodeOutput.value = buildSnippet(raw);
+      } else {
+        affStatusHint.textContent = 'Please enter a valid https://gumroad.com/... affiliate URL.';
+        affStatusHint.className = 'text-xs text-rose-600 font-semibold';
+        embedCodeOutput.value = buildSnippet('');
+      }
+    }
+
+    function copyEmbedCode() {
+      embedCodeOutput.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = 'Embed snippet copied to clipboard!';
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2200);
+      } catch (e) {}
+    }
+
+    affInput.addEventListener('input', updateGenerator);
+    updateGenerator();
+    loadPartnerDevicePreviews();
+  </script>
+</body>
+</html>

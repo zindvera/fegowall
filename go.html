@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Opening FegoWall...</title>
+  <style>
+    /* Page layout and centered loading card */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f4f1ec;
+      background-image: radial-gradient(#dcd6cd 1px, transparent 1px);
+      background-size: 22px 22px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1c1917;
+    }
+
+    .box {
+      text-align: center;
+      padding: 28px 32px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e7e5e4;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px -10px rgba(28, 25, 23, 0.12);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .brand .wall {
+      font-style: italic;
+      background: linear-gradient(90deg, #b58969, #d49a6a, #f4a978);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      margin: 0 auto 12px;
+      border: 3px solid #e7e5e4;
+      border-top-color: #1c1917;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: #57534e;
+    }
+  </style>
+</head>
+<body>
+  <!-- Minimalist Redirect Status Card -->
+  <div class="box">
+    <div class="brand">Fego<span class="wall">Wall</span></div>
+    <div class="spinner"></div>
+    <p>Preparing your custom lock screens...</p>
+  </div>
+
+  <script>
+    (function () {
+      const LS_HANDOFF_PAYLOAD = 'fegowall_handoff';
+      const params = new URLSearchParams(window.location.search);
+      const packedData = params.get('data');
+      const rawAff = (params.get('aff') || '').trim();
+
+      // 1. Store visitor's pre-entered name, selected style & partner ref in localStorage for index.html
+      if (packedData) {
+        try {
+          localStorage.setItem(LS_HANDOFF_PAYLOAD, packedData);
+        } catch (e) {}
+      }
+
+      // 2. Build clean fallback destination to index.html (also passing query params as backup)
+      const fallbackUrlObj = new URL('index.html', window.location.href);
+      if (packedData) {
+        try {
+          const binaryStr = atob(packedData);
+          const bytes = new Uint8Array(binaryStr.length);
+          for (let i = 0; i < binaryStr.length; i++) {
+            bytes[i] = binaryStr.charCodeAt(i);
+          }
+          const payload = JSON.parse(new TextDecoder().decode(bytes));
+          if (payload && payload.name) fallbackUrlObj.searchParams.set('name', payload.name);
+          if (payload && payload.style) fallbackUrlObj.searchParams.set('style', payload.style);
+          if (payload && payload.ref) fallbackUrlObj.searchParams.set('ref', payload.ref);
+        } catch (e) {}
+      }
+      const fallbackUrl = fallbackUrlObj.toString();
+
+      // 3. Validate Gumroad affiliate URL strictly to prevent open-redirect abuse
+      let validAffUrl = null;
+      if (rawAff) {
+        try {
+          const parsed = new URL(rawAff);
+          const host = parsed.hostname.toLowerCase();
+          if (
+            parsed.protocol === 'https:' &&
+            (host === 'gumroad.com' || host.endsWith('.gumroad.com'))
+          ) {
+            validAffUrl = parsed.toString();
+          }
+        } catch (e) {}
+      }
+
+      // 4. Perform top-level redirect to Gumroad affiliate link so Gumroad sets its 1st-party affiliate cookie
+      window.location.replace(validAffUrl || fallbackUrl);
+    })();
+  </script>
+</body>
+</html>
